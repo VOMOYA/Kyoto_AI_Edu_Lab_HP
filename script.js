@@ -72,52 +72,35 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // ---------- Records（カテゴリ絞り込み＋最初は新しい順に数件だけ表示） ----------
+    // ---------- Records（カテゴリ絞り込み） ----------
     const log = document.getElementById('act-log');
     if (log) {
-        const LIMIT = 6;
         const rows = [...log.querySelectorAll('.act-row')];
+        rows.forEach(row => row.classList.add('in'));
+
         const chips = [...document.querySelectorAll('.log-tools .chip')];
-        const more = document.querySelector('.log-more');
-        const moreBtn = more && more.querySelector('.log-more-btn');
-        let filter = 'all', expanded = false;
-        chips.forEach(ch => {
-            const f = ch.dataset.f;
-            const n = f === 'all' ? rows.length : rows.filter(r => r.dataset.cat === f).length;
-            const span = ch.querySelector('.n'); if (span) span.textContent = n;
-            if (!n) ch.hidden = true;
-        });
-        const render = () => {
-            const hit = rows.filter(r => filter === 'all' || r.dataset.cat === filter);
-            const cut = !expanded && hit.length > LIMIT;
-            rows.forEach(r => { r.hidden = true; });
-            hit.forEach((r, i) => {
-                r.hidden = cut && i >= LIMIT;
-                if (!r.hidden) r.classList.add('in');
+        const months = [...log.querySelectorAll('.log-month')];
+        chips.forEach(chip => {
+            const filter = chip.dataset.f;
+            const count = filter === 'all' ? rows.length : rows.filter(row => row.dataset.cat === filter).length;
+            const label = chip.querySelector('.n');
+            if (label) label.textContent = count;
+            chip.hidden = count === 0;
+
+            chip.addEventListener('click', () => {
+                chips.forEach(button => {
+                    const selected = button === chip;
+                    button.classList.toggle('is-on', selected);
+                    button.setAttribute('aria-pressed', String(selected));
+                });
+                rows.forEach(row => {
+                    row.hidden = filter !== 'all' && row.dataset.cat !== filter;
+                });
+                months.forEach(month => {
+                    month.hidden = !month.querySelector('.act-row:not([hidden])');
+                });
             });
-            if (more) {
-                more.hidden = hit.length <= LIMIT;
-                more.classList.toggle('fade', cut);
-                moreBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-                moreBtn.querySelector('.t').textContent = expanded ? '閉じる' : 'すべての記録を見る';
-                moreBtn.querySelector('.c').textContent = expanded ? '' : `残り${hit.length - LIMIT}件`;
-            }
-        };
-        chips.forEach(ch => ch.addEventListener('click', () => {
-            filter = ch.dataset.f; expanded = false;
-            chips.forEach(c => { const on = c === ch; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-            render();
-        }));
-        if (moreBtn) moreBtn.addEventListener('click', () => {
-            const wasOpen = expanded;
-            expanded = !expanded; render();
-            // 閉じたときは記録の先頭へ戻す（ページの途中に取り残さない）
-            if (wasOpen) {
-                const head = document.querySelector('.act-sub');
-                if (head) window.scrollTo({ top: head.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
-            }
         });
-        render();
     }
 
     // ---------- Floating CTA visibility ----------
