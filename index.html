@@ -81,7 +81,7 @@
         // 上下（縦長端末は上下・横長端末は左右）の余白を場面の色に合わせ、全画面で流れているように見せる
         // 30秒版（16小節・128BPM）：1小節目＝クリーム／2〜4＝オレンジ／5〜13＝紺／14〜16＝クリーム（ロゴ）
         var BG = [], cur = -1;
-        for (var b = 0; b < 16; b++) BG.push(b === 0 || b >= 13 ? '#e0d9cf' : b <= 3 ? '#b2471c' : '#06111a');
+        for (var b = 0; b < 16; b++) BG.push(b === 0 || b >= 13 ? '#d5cec7' : b <= 3 ? '#a6461e' : '#07121b');
         (function tick() {
             if (done) return;
             var i = Math.min(15, Math.floor(v.currentTime / (4 * 60 / 128)));
