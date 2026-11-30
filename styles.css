@@ -339,7 +339,7 @@ footer small{font-family:var(--serif-en);letter-spacing:.04em;font-size:.78rem}
 .rv.in{opacity:1;transform:none}
 .rv-d1{transition-delay:.1s}.rv-d2{transition-delay:.2s}.rv-d3{transition-delay:.3s}
 
-/* ===== Reel（15秒ムービー） ===== */
+/* ===== Reel（30秒ムービー） ===== */
 .reel{background:var(--forest-deep);color:#fff;padding:6.5rem 0 7rem;position:relative;overflow:hidden}
 .reel::before{content:"";position:absolute;left:-180px;bottom:-220px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(206,99,0,.16),transparent 62%);pointer-events:none}
 .reel .wrap{position:relative;z-index:1}
